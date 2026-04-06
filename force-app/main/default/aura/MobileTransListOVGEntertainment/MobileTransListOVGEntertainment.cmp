@@ -1,0 +1,117 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" controller="MobileTransListOVGController" access="global">
+    <aura:registerEvent name="dataTransfer" type="c:ListSendEmailEvent"/>
+    <aura:attribute type="List" name="transList"/>
+    <aura:attribute name="mycolumns" type="List"/>
+    <aura:attribute name="selectedAccts" type="List"/>
+    <aura:attribute name="enableInfiniteLoading" type="Boolean" default="true"/>
+    <aura:attribute name="offsetRows" type="Integer" default="0"/>
+    <aura:attribute name="totalLoadedRows" type="Integer" default="0"/>
+    <aura:attribute name="rowsToLoad" type="Integer" default="50"/>
+    <aura:attribute name="totalNumberOfRows" type="Integer" default="300"/>
+    <aura:attribute name="loadMoreStatus" type="String" default=""/>
+    <aura:attribute name="isLoadAllowed" type="Boolean" default="false"/>
+    <aura:attribute name="locationData" type="string[]"/>
+    <aura:attribute name="sourceData" type="string[]"/>
+    <aura:attribute name="venueData" type="string[]"/>
+    <aura:attribute name="createdDateData" type="string[]"/>
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+    <aura:attribute name="selectedRows" type="List"/>
+    <aura:attribute name="selectedContactIds" type="List" />
+    <aura:attribute name="createdDate" type="Date" default=""/>
+    <aura:attribute name="siteUrl" type="String" />
+    <aura:attribute name="siteName" type="String" default="olympiaparking"/>
+    <aura:attribute name="templatesFolder" type="String" default="OVGEntertainmentEmailTemplates" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+    <aura:if isTrue="{!v.loaded }">
+        <lightning:spinner alternativeText="Loading" size="medium"/>
+    </aura:if>
+    <div class="filter_layout">
+        <lightning:layout>
+            <!-- First picklist -->
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:input aura:id="search_val" class="searchField" label="Search (Name, Plate and Event)" placeholder=""/>
+            </lightning:layoutItem>
+
+            <!-- Second picklist -->
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:select name="select1" aura:id="venue" label="Venue" class="customCls" onchange="{!c.changeVenue}">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.venueData}" var="venue">
+                        <option value="{!venue.Id}">{!venue.Name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <!-- Third picklist -->
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:select name="select1" aura:id="park_location" label="Parking Location" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.locationData}" var="location">
+                        <option value="{!location.Id}">{!location.Name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="source" label="Source" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.sourceData}" var="source">
+                        <option value="{!source}">{!source}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+             <!-- Forth picklist -->
+             <lightning:layoutItem size="1" padding="around-small">
+                <lightning:input 
+                aura:id="transaction_date" 
+                label="Date" 
+                type="date"   
+            />
+            </lightning:layoutItem>
+
+            <!-- Fifth picklist -->
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="created_date" label="Date Range" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.createdDateData}" var="date">
+                        <option value="{!date.value}">{!date.name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+            
+            <lightning:button class="filterBtn" variant="brand" label="Filter" onclick="{!c.handleFilterClick}"/> 
+            <lightning:button class="filterBtn" variant="brand" label="Reset" onclick="{!c.handleResetClick}"/>
+            <c:ListSendEmail />  
+        </lightning:layout>
+    </div>
+    <div class="tables">
+        <aura:if isTrue="{!empty(v.transList)}">
+            <table>
+                <aura:iteration items="{!v.mycolumns}" var="column">
+                    <td>{!column.label}</td>
+                </aura:iteration>
+            </table>
+            <div class="no_row">No rows to display</div>
+            <aura:set attribute="else">
+                <lightning:datatable 
+                    data="{!v.transList}" 
+                    columns="{!v.mycolumns}" 
+                    keyField="id"
+                    onrowselection="{!c.getSelectedName}"/>
+            </aura:set>
+        </aura:if>
+    </div>
+    <aura:if isTrue="{!v.isLoadAllowed}">
+        <div class="loadDiv">
+            <a href="javascript:void(0);" onclick="{!c.loadMoreData}"> Load more Data</a>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!v.loadMoreStatus == 'Loading'}">
+        <div class="loadDiv">
+            <span>{!v.loadMoreStatus}</span>
+        </div>
+    </aura:if>  
+</aura:component>

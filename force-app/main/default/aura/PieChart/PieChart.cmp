@@ -1,0 +1,6 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" >
+	<div>
+    <h2>Test</h2>	
+    <lightning:button variant="base" label="Base" title="Base action" onclick="{! c.handleClick }"/>
+        </div>
+</aura:component>

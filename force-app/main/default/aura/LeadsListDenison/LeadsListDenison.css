@@ -1,0 +1,28 @@
+.THIS .tables{
+    min-height: fit-content;
+}
+.THIS.loadDiv{
+    text-align: center;
+}
+.THIS .filterBtn{
+    height: 30px;
+    margin-top: 36px;
+}
+.THIS .listMailBtn {
+    float: right;
+    margin-top: 36px;
+    height: 30px!important;
+    margin-left: 20px;
+}
+/*.THIS.filter_layout {
+    margin-left: 220px;
+}*/
+.THIS .no_row {
+    text-align: center;
+    color: red;
+    margin-top: 18px;
+}
+.THIS .slds-modal__container{
+    max-width: 80% !important;
+    width:80% !important;
+}

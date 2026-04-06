@@ -1,0 +1,5 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+	<div class="image">
+        <img src="{!$Resource.Bex_Parking_Home_Page}" alt="No Image" class="homeImage" />
+    </div>
+</aura:component>

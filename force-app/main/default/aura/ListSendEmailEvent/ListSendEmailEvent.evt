@@ -1,0 +1,6 @@
+<aura:event type="APPLICATION" description="Event template">
+    <aura:attribute name="templatesFolder" type="String"/>
+    <aura:attribute name="listType" type="String"/>
+    <aura:attribute name="selectedContactId" type="List" />
+    <aura:attribute name="selectedRows" type="List" />
+</aura:event>

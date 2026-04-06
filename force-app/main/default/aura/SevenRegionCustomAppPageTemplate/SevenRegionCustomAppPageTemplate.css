@@ -1,0 +1,57 @@
+.THIS .template-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.THIS .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.THIS .first-row .col {
+    flex: 1;
+    margin-right: 6px;
+    /*padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-right: 10px;
+    background-color: #f4f6f9;*/
+}
+
+.THIS .first-row .col-1 {
+    flex: 0 0 calc(75% - 12px)
+}
+
+.THIS .row1-col1{
+    flex: 0 0 30%;
+    margin-right: 6px;
+}
+
+ /* .THIS .row1-col2{
+    flex: 0 0 calc(70% - 6px)
+} */
+
+.THIS .first-row .col-3 {
+    flex: 0 0 25%;
+}
+/* .THIS .first-row .col:last-child {
+    margin-right: 0;
+} */
+
+/* .THIS .second-row {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f4f6f9;
+    margin-bottom: 10px;
+}
+
+.THIS .third-row.full-height {
+    flex: 1; 
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f4f6f9;
+} */

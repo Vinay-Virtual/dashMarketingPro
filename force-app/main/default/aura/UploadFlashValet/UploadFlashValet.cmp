@@ -1,0 +1,47 @@
+<aura:component controller="UploadFlashValetController" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:lightningQuickAction,force:appHostable,lightning:actionOverride" access="global">
+<aura:attribute name="showUploadCsv" type="boolean" default="false" />
+<aura:attribute name="loaded" type="Boolean" default="false" />
+<aura:attribute name="locationsList" type="List" />
+<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+<lightning:notificationsLibrary aura:id="notifLib"/>
+
+  <div class="slds-form">
+    <div class="slds-form-element slds-form-element_horizontal">
+      <label class="slds-form-element__label" for="horizontal-input-id-01">CSV Type</label>
+      <div class="slds-form-element__control">
+        <lightning:select aura:id="csv_type" class="csv_type1" name="select1" >
+            <option value="invoice">Invoice</option>
+            <option value="accountActive">Account Active</option>
+            <option value="accountClosed">Account Closed</option>
+        </lightning:select>
+      </div>
+    </div>
+    <div class="slds-form-element slds-form-element_horizontal">
+      <label class="slds-form-element__label" for="horizontal-input-id-01">Parking Locations</label>
+      <div class="slds-form-element__control">
+        <lightning:select aura:id="csv_location" class="csv_type1" name="select1">
+          <option value="select">Select Location</option>
+          <aura:iteration items="{!v.locationsList}" var="location">
+            <option value="{!location.Id +'=='+ location.invoicelocations +'=='+location.accountlocations}" label="{!location.Name}">{!location.Name}</option>
+          </aura:iteration>  
+        </lightning:select>
+      </div>
+    </div>
+    <div class="slds-form-element slds-form-element_horizontal">
+      <label class="slds-form-element__label" for="horizontal-input-id-02">Select CSV</label>
+      <div class="slds-form-element__control">
+        <input type="file" class="upload-bttn2 file" aura:id="file" />
+      </div>
+    </div>
+    <div class="slds-form-element slds-form-element_horizontal">
+      <div class="bttn_div">
+        <div class="loaderHolder">
+          <aura:if isTrue="{!v.loaded }">
+            <lightning:spinner alternativeText="Loading" size="medium"/>
+          </aura:if>
+        </div>
+        <lightning:button class="upload-bttn" variant="brand" label="Upload CSV" iconName="utility:upload" iconPosition="left" onclick="{!c.uploadCsv }" />
+      </div>
+    </div>
+  </div>
+</aura:component>

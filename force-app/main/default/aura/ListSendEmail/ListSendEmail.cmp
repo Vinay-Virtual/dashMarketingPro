@@ -1,0 +1,104 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="ListSendEmailController">
+    <aura:handler action="{!c.getEvents}" event="c:ListSendEmailEvent" />
+    <aura:attribute name="emailList" type="List"/>
+    <aura:attribute name="emailTemplates" type="List"/>
+    <aura:attribute name="selectedTemplate" type="String"/>
+    <aura:attribute name="toEmail" type="String"/>
+    <aura:attribute name="subject" type="String"/>
+    <aura:attribute name="templateBody" type="String"/>
+    <aura:attribute name="isOpen" type="Boolean" default="false"/>
+    <aura:attribute name="viewType" type="String" default="existing"/>
+    <aura:attribute name="options" type="List" default="[
+    {'label': 'Existing Template', 'value': 'existing'},
+    {'label': 'Custom Template', 'value': 'custom'}
+    ]"/>
+    <aura:attribute name="value" type="String" default="existing"/>
+    <aura:attribute name="templatesFolder" type="String" />
+    <aura:attribute name="listType" type="String" />
+    <aura:attribute name="selContactIds" type="List" />
+    <aura:attribute name="selRows" type="List" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+	 <lightning:button class="listMailBtn" variant="brand" label="Send Mail" onclick="{!c.openPopup}"/>
+    <!-- Popup modal -->
+    <aura:if isTrue="{!v.isOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <div class="slds-modal__container">
+                <!-- Header -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium">Select Email Template</h2>
+                </header>
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-form-element">
+                        <lightning:radioGroup name="radioButtonGroup"
+                          label="Select Template Type"
+                          options="{! v.options }"
+                          value="{! v.value }"
+                          onchange="{! c.handleTemplateChange }"
+                          type="button"/>
+                    </div>
+                    <div class="slds-form-element">
+                        <lightning:select name="emailList" label="From Email" aura:id="from_email">
+                            <aura:iteration items="{!v.emailList}" var="email">
+                                <option value="{!email}">{!email}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>  
+                    <aura:if isTrue="{!v.viewType == 'existing'}">
+                        <div class="slds-form-element">
+                            <lightning:select name="emailTemplate" label="Email Template" value="{!v.selectedTemplate}" onchange="{!c.selectTemplate}" aura:id="template_id">
+                            <option value="">Select Template</option>
+                                <aura:iteration items="{!v.emailTemplates}" var="template">
+                                    <option value="{!template.Id}">{!template.Name}</option>
+                                </aura:iteration>
+                            </lightning:select>
+                        </div>  
+                    </aura:if>
+                                    
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label">Recipients</label>
+                        <div class="slds-form-element__control">
+                            <ui:outputText aura:id="toEmail" value="{!v.toEmail}"/>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.viewType == 'existing'}">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="CC">Subject</label>
+                            <div class="slds-form-element__control">
+                                <ui:outputText class="slds-input" value="{!v.subject}" />
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="textareaSample2">Mail Body</label>
+                            <div class="slds-form-element__control">
+                                <aura:unescapedHtml value="{!v.templateBody}" />
+                            </div>
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!v.viewType == 'custom'}">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="CC">Subject</label>
+                            <div class="slds-form-element__control">
+                                <ui:inputText class="slds-input" aura:id="subject" placeholder="Subject" />
+                            </div>
+                        </div>
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="textareaSample2">Mail Body</label>
+                            <div class="slds-form-element__control">
+                                <lightning:inputRichText aura:id="emailbody"  />
+                            </div>
+                        </div>
+                    </aura:if>
+                </div>
+                <!-- Footer -->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.closePopup}">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.handleSendMailClick}">Send</button>
+                </footer>
+            </div>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

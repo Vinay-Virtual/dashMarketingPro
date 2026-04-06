@@ -1,0 +1,45 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <aura:attribute name="recordId" type="String" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <lightning:recordEditForm aura:id="recordEditFormId" objectApiName="Parking_Monthly_Subscription__c"
+    onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}">
+        <!-- <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="contact" fieldName="Contact__c"/>
+            </div>
+        </div> -->
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="tenant_type" fieldName="Tenant_Type__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="tenant_name" fieldName="Tenant_Name__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="location" fieldName="Parking_Location__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="status" fieldName="Status__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="start_date" fieldName="Start_Date__c" type="date"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="end_date" fieldName="End_Date__c" type="date"/>
+            </div>
+        </div>
+        <lightning:button variant="brand" type="submit" label="Add Subscription" />    
+
+    </lightning:recordEditForm>
+</aura:component>

@@ -1,0 +1,111 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+controller="CreateParkingProductController" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <aura:attribute name="recordId" type="String" /> 
+    <aura:attribute name="recordTypes" type="List" />
+    <aura:attribute name="monthlyType" type="Boolean" default="true"/>
+    <aura:attribute name="transientType" type="Boolean" default="false"/>
+    <aura:attribute name="promoType" type="Boolean" default="false"/>
+    <aura:attribute name="discountType" type="String"/>
+    <aura:attribute name="selectedRecordType" type="String" default="OVG_Entertainment_Monthly_Rate"/>
+    <aura:attribute name="selectedRecordId" type="String" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <lightning:recordEditForm aura:id="recordEditFormId" objectApiName="Parking_Product__c"
+    onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}">
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:select label="Product Type" aura:id="product_type" onchange="{!c.onChangeProductType}">
+                    <aura:iteration items="{!v.recordTypes}" var="item">
+                        <option text="{!item.Name}" value="{!item.Id}" />
+                    </aura:iteration>
+                </lightning:select>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="rate_name" fieldName="Name"/>
+            </div>
+        </div>
+        <aura:if isTrue="{!v.transientType || v.monthlyType}">
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Price" fieldName="Price__c"/>
+                </div>
+            </div>
+        </aura:if>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="Active" fieldName="Active__c" />
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="Description" fieldName="Description__c" />
+            </div>
+        </div>
+        <aura:if isTrue="{!v.transientType}">
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Availablity_Type" fieldName="Availablity_Type__c"/>
+                </div>
+            </div>
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Purchase_Availablity_Day_of_Week" fieldName="Purchase_Availablity_Day_of_Week__c"/>
+                </div>
+            </div>
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Purchase_Availablity_StartTIme" fieldName="Purchase_Availablity_StartTIme__c" type="date"/>
+                </div>
+            </div>
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Purchase_Availablity_EndTIme" fieldName="Purchase_Availablity_EndTIme__c" type="date"/>
+                </div>
+            </div>
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Rate_Type" fieldName="Rate_Type__c" />
+                </div>
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{!v.monthlyType}">
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Billing_Term" fieldName="Billing_Term__c" />
+                </div>
+            </div>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.promoType}">
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="discount_type" fieldName="Discount_Type__c" onchange="{!c.changeDiscountType}"/>
+                </div>
+            </div>
+            <aura:if isTrue="{!v.discountType == 'value'}">
+                <div class="slds-grid">
+                    <div class="slds-col size_large">
+                        <lightning:inputField aura:id="Discount_In_Value" fieldName="Discount_In_Value__c" />
+                    </div>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.discountType == 'currency'}">
+                <div class="slds-grid">
+                    <div class="slds-col size_large">
+                        <lightning:inputField aura:id="Discount_In_Currency" fieldName="Discount_In_Currency__c" />
+                    </div>
+                </div>
+            </aura:if>
+            <div class="slds-grid">
+                <div class="slds-col size_large">
+                    <lightning:inputField aura:id="Product_Discount" fieldName="Product_Discount__c" />
+                </div>
+            </div>
+        </aura:if>
+        <lightning:button variant="brand" type="submit" label="Create Product" />    
+
+    </lightning:recordEditForm>
+</aura:component>

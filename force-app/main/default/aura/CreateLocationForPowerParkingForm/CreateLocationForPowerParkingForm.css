@@ -1,0 +1,49 @@
+.THIS .heading {
+    margin: 5px 0px 5px 16px;
+    font-size: 15px;
+    font-weight: bold;
+}
+.THIS .location_bttn{
+    text-align: center;
+    margin-bottom: 15px;
+}
+.THIS .upload-bttn{
+    text-align: center;
+}
+.THIS lightning-input.upload-bttn.slds-form-element lightning-primitive-input-file {
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    margin-bottom: 10px;
+}
+.THIS lightning-input.upload-bttn.slds-form-element .slds-form-element__control {
+    padding-left: 27%;
+}
+.THIS button.slds-button.slds-button_brand.cont_bttn {
+    font-size: 10px;
+    line-height: 2;
+    padding: 0 4px;
+}
+.THIS .cont_bttn_div {
+    text-align: right;
+    /* margin-bottom: 8px;
+    padding-right: -1px; */
+    margin: 10px;
+}
+.THIS .uploaded-photo img {
+    height: 200px;
+    width: 500px;
+}
+.THIS .uploaded-photo {
+    margin: 15px 0 15px 268px;
+}
+.THIS .uploaded_doc{
+    color: blue;
+}
+.THIS .cCreateLocationForPowerParkingForm{
+    background-color: white;
+}
+.THIS .slds-required {
+    color: red;
+    font-weight: bold;
+}

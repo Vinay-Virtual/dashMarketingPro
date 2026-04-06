@@ -1,0 +1,17 @@
+<apex:page standardController="Lead" showHeader="false">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockSection >
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Email" for="emailField" />
+                    <apex:inputField value="{!Lead.Email}" id="emailField" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Phone" for="phoneField" />
+                    <apex:inputField value="{!Lead.Phone}" id="phoneField" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:commandButton value="Save" action="{!save}" />
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

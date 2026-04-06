@@ -1,0 +1,5 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global">
+	<div class="image">
+        <img src="{!$Resource.MillenniumHeroImage}" alt="No Image" class="homeImage" />
+    </div>
+</aura:component>

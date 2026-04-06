@@ -1,0 +1,19 @@
+.THIS.row {
+    padding: 5px 0;
+    margin-bottom: 15px;
+}
+
+.THIS.row .header {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.THIS .existingbadge {
+    float: right;
+}
+
+.THIS .warningBttn {
+    width: 182px;
+    height: 40px;
+    pointer-events: none;
+}

@@ -1,0 +1,12 @@
+<aura:component implements="lightning:appHomeTemplate" description="Main column
+ and right sidebar. On a phone, the regions are of equal width">
+    <ltng:require styles="{!$Resource.NoHeader}"/>
+    <aura:attribute name="right" type="Aura.Component[]" />
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem flexibility="grow">
+                {!v.right}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

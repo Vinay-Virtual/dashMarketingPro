@@ -1,0 +1,25 @@
+<apex:page standardController="Lead" showHeader="false">
+    <apex:form >
+        <style>
+            .custom-page {
+                color: #003366;
+            }
+            .custom-input-field {
+                border: 1px solid #003366;
+                color: #003366;
+            }
+        </style>
+        <div class="custom-page">
+            <apex:pageBlock >
+                <apex:pageBlockSection columns="2">
+                    <apex:inputField styleClass="custom-input-field" value="{!Lead.FirstName}" />
+                    <apex:inputField styleClass="custom-input-field" value="{!Lead.LastName}" />
+                    <apex:inputField styleClass="custom-input-field" value="{!Lead.Email}" />
+                    <apex:inputField styleClass="custom-input-field" value="{!Lead.Phone}" />
+                    <apex:inputField styleClass="custom-input-field" value="{!Lead.Company}" />
+                </apex:pageBlockSection>
+                <apex:commandButton value="Save" action="{!save}" styleClass="custom-input-field" />
+            </apex:pageBlock>
+        </div>
+    </apex:form>
+</apex:page>

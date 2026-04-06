@@ -1,0 +1,16 @@
+<aura:component implements="lightning:appHomeTemplate" access="global" description="Main column
+ and right sidebar. On a phone, the regions are of equal width">
+    <ltng:require styles="{!$Resource.NoHeader}"/>
+    <aura:attribute name="left" type="Aura.Component[]" />
+    <aura:attribute name="right" type="Aura.Component[]" />
+    <div>
+        <lightning:layout>
+            <lightning:layoutItem class="slds-m-right_small">
+                {!v.left}
+            </lightning:layoutItem>
+            <lightning:layoutItem flexibility="shrink" size="12" >
+                {!v.right}
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

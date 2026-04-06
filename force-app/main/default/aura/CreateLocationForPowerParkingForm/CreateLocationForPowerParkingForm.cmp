@@ -1,0 +1,547 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" controller="CreateParkingLocationController" access="global">
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="locRecordTypeId" type="String" />
+    <aura:attribute name="conRecordTypeId" type="String" />
+    <aura:attribute name="accRecordTypeId" type="String" />
+    <aura:attribute name="showLocSpinner" type="Boolean" default="false" />
+    <aura:attribute name="tenantType" type="String" default="Parking"/>
+    <aura:attribute name="tenantName" type="String" default="Power Parking"/>
+    <aura:attribute name="recordType" type="String" default="Power_Parking"/>
+    <aura:attribute name="activeSections" type="List" default="['A','B','C','D','E']" />
+    <aura:attribute name="showTransientSystem" type="Boolean" default="false" />
+    <aura:attribute name="showFlexPass" type="Boolean" default="false" />
+    <aura:attribute name="showFlexPassRates" type="Boolean" default="false" />
+    <aura:attribute name="showEnforcement" type="Boolean" default="false" />
+    <aura:attribute name="showMonthlyRates" type="Boolean" default="false" />
+    <aura:attribute name="showExistingMonthlies" type="Boolean" default="false" />
+    <aura:attribute name="showValidationRates" type="Boolean" default="false" />
+    <aura:attribute name="showEstimatedAnuallyRevenue" type="Boolean" default="false" />
+    <aura:attribute name="budgetFileName" type="String" default="tests"/>
+    <aura:attribute name="budgetFileContent" type="String" />
+    <aura:attribute name="contractFileName" type="String" />
+    <aura:attribute name="contractFileContent" type="String" />
+    <aura:attribute name="docFileName" type="String" />
+    <aura:attribute name="docFileContent" type="String" />
+    <aura:attribute name="monthliesFileName" type="String" />
+    <aura:attribute name="monthliesFileContent" type="String" />
+    <aura:attribute name="budgetContentId" type="String" default=""/>
+    <aura:attribute name="contractContentId" type="String" default=""/>
+    <aura:attribute name="docContentId" type="String" default=""/>
+    <aura:attribute name="monthliesContentId" type="String" default=""/>
+    <aura:attribute name="existbudgetContentId" type="String" default=""/>
+    <aura:attribute name="existcontractContentId" type="String" default=""/>
+    <aura:attribute name="existdocContentId" type="String" default=""/>
+    <aura:attribute name="existmonthliesContentId" type="String" default=""/>
+    <aura:attribute name="isContOpen" type="Boolean" default="false"/>
+    <aura:attribute name="isAccOpen" type="Boolean" default="false"/> 
+    <aura:attribute name="clickedBttn" type="String" />
+    <aura:attribute name="uploadList" type="List" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false" />
+    <aura:attribute name="showConSpinner" type="Boolean" default="false" />
+    <aura:attribute name="showAccSpinner" type="Boolean" default="false" />
+    <aura:attribute name="showBttn" type="Boolean" default="true" />
+    <aura:attribute name="showCancelBttn" type="Boolean" default="true" />
+    <aura:attribute name="locMessage" type="String" default="Parking Location created successfully!" />
+    <aura:attribute name="accountList" type="List" />
+    <aura:attribute name="sel_con_first_name" type="String" />
+    <aura:attribute name="sel_con_last_name" type="String" />
+    <aura:attribute name="sel_con_email" type="String" />
+    <aura:attribute name="sel_con_phone" type="String" />
+    <aura:attribute name="sel_con_account_id" type="String" />
+    <aura:attribute name="accountType" type="String" />
+    <aura:attribute name="fields" type="List" default="['Field 1']" />
+    <aura:attribute name="recordFields" type="Map" default="{}" />
+
+    <aura:attribute name="dynamicRowsList" type="List" 	default="[1]" />
+    <aura:attribute name="numberOfRows" type="Integer"  default="1" />
+
+    <aura:attribute name="accAsset" type="String" default="Parking_Owner_Management_Group" />
+    <aura:attribute name="accProperty" type="String" default="Property_Management_Customer" />
+     <aura:attribute name="conAsset" type="String" default="Owner_Management_Group" />
+    <aura:attribute name="conProperty" type="String" default="Property_Management_Customer" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    
+    <lightning:recordEditForm aura:id="locRecordEditFormId" recordTypeId="{!v.locRecordTypeId}" recordId="{!v.recordId}" objectApiName="Site_Information__c" onsubmit="{!c.handleLocSubmit}" onsuccess="{!c.handleLocSuccess}" onerror="{!c.handleLocError}">
+        
+        <lightning:accordion
+            allowMultipleSectionsOpen="true"
+            activeSectionName="{! v.activeSections }"
+        >
+            <lightning:accordionSection name="A" label="Asset Information">
+                <lightning:card class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="loc_name" fieldName="Name" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Address" fieldName="Address__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Address 2" fieldName="Address_2__c"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="loc_region" fieldName="Region_Val__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="loc_state" fieldName="State__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Zip_Code" fieldName="Zip_Code__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Total_Bays" fieldName="Total_Bays__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Type2" fieldName="Type2__c" required="true"/>
+                        </div>
+                    </div>
+                </lightning:card>
+            </lightning:accordionSection>
+
+            <lightning:accordionSection name="B" label="Contract Details">
+                <lightning:card class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Contract_Type" fieldName="Contract_Type__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Asset_Company_Owner" fieldName="Asset_Company_Owner__c" required="true"/>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" class="action_bttn" label="Create Account"   onclick="{!c.addCompanyOwner}"/>  
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Operating_Date" fieldName="Operating_Date__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Contract_End_Date" fieldName="Contract_End_Date__c" required="true"/>                            
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <label class="slds-form-element__label" for="venue">
+                                <abbr class="slds-required" title="required">*</abbr> Contract
+                            </label>
+                            <lightning:input type="file" label="" onchange="{!c.handleContractChange}" class="upload-bttn cotact-upload" />
+                            <aura:if isTrue="{!v.contractContentId !=''}">
+                                <div class="uploaded-photo">
+                                    <a href="{!'/lightning/r/ContentDocument/'+ v.contractContentId+'/view'}" class="uploaded_doc" target="_blank">{!v.contractFileName}</a>
+                                </div>
+                            </aura:if>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Termination_Rights" fieldName="Termination_Rights__c"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Permitting" fieldName="Permitting__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="New_Staff" fieldName="New_Staff__c" required="true"/>                         
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Insurance" fieldName="Insurance__c" onchange="{!c.changeInsurance}" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <label class="slds-form-element__label" for="venue">
+                                <abbr class="slds-required" title="required">*</abbr> Budget
+                            </label>
+                            <lightning:input type="file" label="" onchange="{!c.handleBudgetChange}" class="upload-bttn budget-upload"/>
+                            <aura:if isTrue="{!v.budgetContentId !=''}">
+                                <div class="uploaded-photo">
+                                    <a href="{!'/lightning/r/ContentDocument/'+ v.budgetContentId+'/view'}" class="uploaded_doc" target="_blank">{!v.budgetFileName}</a>
+                                </div>
+                            </aura:if>
+                        </div>
+                        <aura:if isTrue="{!v.showEstimatedAnuallyRevenue}">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Estimated_Annual_Revenue__c" fieldName="Estimated_Annual_Revenue__c"/>
+                            </div>
+                        </aura:if>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Expenses_Reimbursed" fieldName="Expenses_Reimbursed__c"/>
+                        </div>
+                    </div>
+                </lightning:card>
+                  
+            </lightning:accordionSection>
+
+            <lightning:accordionSection name="C" label="Existing Operation">
+                <lightning:card class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Incumbent_Operator" fieldName="Incumbent_Operator__c" required="true"/>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Contact_Info_for_prior_operator" fieldName="Contact_Info_for_prior_operator__c" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:input type="file" label="Attach any prior PLs documents" onchange="{!c.handlePLDocChange}" class="upload-bttn budget-upload"/>
+                            <aura:if isTrue="{!v.docContentId !=''}">
+                                <div class="uploaded-photo">
+                                    <!-- <span>{!v.budgetFileName}</span> -->
+                                    <!-- <img src="{!'/sfc/servlet.shepherd/document/download/'+v.budgetContentId}"/> -->
+                                    <a href="{!'/lightning/r/ContentDocument/'+ v.docContentId+'/view'}" class="uploaded_doc" target="_blank">{!v.docFileName}</a>
+                                </div>
+                            </aura:if>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Special_Notes" fieldName="Special_Notes__c" /> 
+                        </div>
+                    </div>
+                    
+                </lightning:card>
+            </lightning:accordionSection>
+
+            <aura:if isTrue="{!v.showSpinner}">
+                <div class="spinner">
+                    <lightning:spinner alternativeText="Loading" size="medium" />
+                </div>
+            </aura:if>
+
+            <lightning:accordionSection name="D" label="Asset Contact Information">
+                <lightning:card class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Asset_Contact_1" fieldName="Asset_Contact_1__c"/>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" aura:id="asset1" class="cont_bttn asset1" label="Create Asset Contact 1" onclick="{!c.addCon}"/>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Asset_Contact_2" fieldName="Asset_Contact_2__c"/>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" aura:id="asset2" class="cont_bttn asset2" label="Create Asset Contact 2" onclick="{!c.addCon}"/>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Property_Manager_1" fieldName="Property_Manager_1__c"/>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" aura:id="manager2" class="cont_bttn manager1" label="Create Project Manager 1" onclick="{!c.addCon}"/>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Property_Manager_2" fieldName="Property_Manager_2__c"/>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" aura:id="manager2" class="cont_bttn manager2" label="Create Project Manager 2" onclick="{!c.addCon}"/>
+                            </div>
+                        </div>
+                    </div>
+                </lightning:card>
+            </lightning:accordionSection>
+            
+            <lightning:accordionSection name="E" label="Products">
+                <lightning:card class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Enforced" fieldName="Enforced__c" onchange="{!c.changeIsEnforcement}"/>
+                        </div>
+                        <aura:if isTrue="{!v.showEnforcement}">
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Enforcement_System_Used" fieldName="Enforcement_System_Used__c" required="true"/> 
+                            </div>
+                        </aura:if>
+                    </div>
+                    <h1 class="heading">Transient Rates</h1>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <!-- <aura:iteration items="{!v.fields}" var="field">
+                            <div class="slds-m-around_small">
+                                <lightning:input label="{!field}" name="{!field}"  />
+                            </div>
+                        </aura:iteration>
+                        <lightning:button label="Add Field" onclick="{!c.addField}" variant="brand" /> -->
+
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Transient_Platform" fieldName="Transient_Platform__c" onchange="{!c.changeTransientPlatform}" required="true"/>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.showTransientSystem}">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_System_Used" fieldName="Transient_System_Used__c" onchange="{!c.changeTransientSystem}" required="true"/> 
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <aura:iteration items="{!v.dynamicRowsList}" var="rowId" indexVar="index" >
+                                <div class="slds-col slds-size_1-of-3 slds-p-right_small">
+                                    <lightning:inputField aura:id="Transient_Rate_Name_{!rowId}" fieldName="{!'Transient_Rate_Name_'+rowId+'__c'}" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                    <lightning:inputField aura:id="Transient_Rate_Amount_{!rowId}" fieldName="{!'Transient_Rate_Amount_'+rowId+'__c'}" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                    <aura:if isTrue="{!rowId == 1 }" >
+                                        <aura:if isTrue="{!lessthan(v.numberOfRows, 10)}" >
+                                            <lightning:buttonIcon alternativeText="add" variant="container" class="successClass" iconName="utility:add" onclick="{!c.addRow}"/>
+                                        </aura:if>
+                                    </aura:if>
+                                    <aura:if isTrue="{!rowId > 1 }" >
+                                        <aura:if isTrue="{!rowId == v.numberOfRows}" >
+                                            <lightning:buttonIcon alternativeText="close" variant="container" class="errorClass" iconName="utility:close" onclick="{!c.deleteRow}" value="{!rowId}"/>
+                                        </aura:if>
+                                    </aura:if>
+                                </div>
+                            </aura:iteration>
+                        </div>
+
+                        <!-- <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_Rate_Name_1" fieldName="Transient_Rate_Name_1__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Transient_Rate_Amount_1" fieldName="Transient_Rate_Amount_1__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_Rate_Name_2" fieldName="Transient_Rate_Name_2__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Transient_Rate_Amount_2" fieldName="Transient_Rate_Amount_2__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_Rate_Name_3" fieldName="Transient_Rate_Name_3__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Transient_Rate_Amount_3" fieldName="Transient_Rate_Amount_3__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_Rate_Name_4" fieldName="Transient_Rate_Name_4__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Transient_Rate_Amount_4" fieldName="Transient_Rate_Amount_4__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Transient_Rate_Name_5" fieldName="Transient_Rate_Name_5__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Transient_Rate_Amount_5" fieldName="Transient_Rate_Amount_5__c" /> 
+                            </div>
+                        </div> -->
+                        <aura:if isTrue="{!v.showFlexPass}">
+                            <h1 class="heading">Flex Pass Rates</h1>
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                    <lightning:inputField aura:id="Flex_Pass" fieldName="Flex_Pass__c" onchange="{!c.changeFlexPass}"/>
+                                </div>
+                            </div>
+                        </aura:if>
+                        <aura:if isTrue="{!v.showFlexPassRates}">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                    <lightning:inputField aura:id="Flex_Pass_Rate_Name_1" fieldName="Flex_Pass_Rate_Name_1__c" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                    <lightning:inputField aura:id="Flex_Pass_Rate_1" fieldName="Flex_Pass_Rate_1__c" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                    <lightning:inputField aura:id="Flex_Pass_Rate_Name_2" fieldName="Flex_Pass_Rate_Name_2__c" />
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                    <lightning:inputField aura:id="Flex_Pass_Rate_2" fieldName="Flex_Pass_Rate_2__c" />
+                                </div>
+                            </div>
+                        </aura:if>
+                    </aura:if>
+                    <h1 class="heading">Validations Rates</h1>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Validations" fieldName="Validations__c" onchange="{!c.changeValidation}" required="true"/> 
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.showValidationRates}">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-3 slds-p-right_small">
+                                <lightning:inputField aura:id="Validation_Account_1" fieldName="Validation_Account_1__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Rate_1" fieldName="Validation_Rate_1__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Notes_1" fieldName="Validation_Notes_1__c"/>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-3 slds-p-right_small">
+                                <lightning:inputField aura:id="Validation_Account_2" fieldName="Validation_Account_2__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Rate_2" fieldName="Validation_Rate_2__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Notes_2" fieldName="Validation_Notes_2__c"/>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-3 slds-p-right_small">
+                                <lightning:inputField aura:id="Validation_Account_3" fieldName="Validation_Account_3__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Rate_3" fieldName="Validation_Rate_3__c"/> 
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_small">
+                                <lightning:inputField aura:id="Validation_Notes_3" fieldName="Validation_Notes_3__c"/> 
+                            </div>
+                        </div>
+                    </aura:if>
+                    <h1 class="heading">Monthly Rates</h1>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Monthlies" fieldName="Monthlies__c" onchange="{!c.changeMonthlies}" required="true"/>
+                        </div>
+                    </div>
+                    <aura:if isTrue="{!v.showMonthlyRates}">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Name_1" fieldName="Monthly_Rates_Name_1__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Currency_1" fieldName="Monthly_Rates_Currency_1__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Name_2" fieldName="Monthly_Rates_Name_2__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Currency_2" fieldName="Monthly_Rates_Currency_2__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Name_3" fieldName="Monthly_Rates_Name_3__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Currency_3" fieldName="Monthly_Rates_Currency_3__c"/>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Name_4" fieldName="Monthly_Rates_Name_4__c" />
+                            </div>
+                            <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                                <lightning:inputField aura:id="Monthly_Rates_Currency_4" fieldName="Monthly_Rates_Currency_4__c"/>
+                            </div>
+                        </div>
+                    </aura:if>
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning:inputField aura:id="Migration_of_exisiting_monthlies" fieldName="Migration_of_exisiting_monthlies__c" onchange="{!c.changeMigrationExisting}" required="true"/> 
+                        </div>
+                        <!-- <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning:inputField aura:id="Monthly_Notes" fieldName="Monthly_Notes__c" /> 
+                        </div> -->
+                    </div>
+                    <aura:if isTrue="{!v.showExistingMonthlies}">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                                <lightning:input type="file" label="Existing Monthlies" onchange="{!c.handleExistingMonthlies}" class="upload-bttn budget-upload"/>
+                                <aura:if isTrue="{!v.monthliesContentId !=''}">
+                                    <div class="uploaded-photo">
+                                        <!-- <span>{!v.budgetFileName}</span> -->
+                                        <!-- <img src="{!'/sfc/servlet.shepherd/document/download/'+v.budgetContentId}"/> -->
+                                        <a href="{!'/lightning/r/ContentDocument/'+ v.monthliesContentId+'/view'}" class="uploaded_doc" target="_blank">{!v.docFileName}</a>
+                                    </div>
+                                </aura:if>
+                            </div>
+                        </div>
+                    </aura:if>
+
+                    <h1 class="heading">Offstreet Location: Independent OR a All location Bucket</h1>
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                        <lightning:inputField aura:id="Monthly_Notes" fieldName="Monthly_Notes__c" /> 
+                    </div>
+                </lightning:card>
+            </lightning:accordionSection>
+
+        </lightning:accordion>
+        <aura:if isTrue="{!v.showBttn}">
+            <div class="location_bttn">
+                <aura:if isTrue="{!v.showCancelBttn}">
+                    <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelLoc}" />
+                    <!-- <lightning:button variant="brand"  label="Save" /> -->
+                </aura:if>
+                <lightning:button variant="brand" type="submit" label="Submit" />
+            </div>
+        </aura:if>
+    </lightning:recordEditForm>
+
+    <!-- Contact Modal -->
+    <aura:if isTrue="{!v.isContOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="contRecordEditFormId" objectApiName="Contact" onsubmit="{!c.handleConSubmit}" onsuccess="{!c.handleConSuccess}" onerror="{!c.handleConError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Contact</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showConSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                        <div class="slds-form-element">
+                            <!-- <lightning:inputField aura:id="account_id" fieldName="AccountId" required="true"/> -->
+                            <label class="city-label">Select Account</label>
+                            <lightning:select variant = "label-hidden" label="" aura:id="account_id">
+                                <option value="select" text="Select"/>
+                                <aura:iteration items="{!v.accountList}" var="account">
+                                    <option value="{!account.Id}" text="{!account.Name}"/>
+                                </aura:iteration>
+                            </lightning:select>
+                            <div class="cont_bttn_div">
+                                <lightning:button variant="brand" class="action_bttn" label="Create Account" onclick="{!c.addAcc}"/>  
+                            </div>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="first_name" fieldName="FirstName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="last_name" fieldName="LastName"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="email" fieldName="Email" required="true"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="phone" fieldName="Phone"/>
+                        </div>
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelCon}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+     <!-- Account Modal -->
+     <aura:if isTrue="{!v.isAccOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="accRecordEditFormId" objectApiName="Account" onsubmit="{!c.handleAccSubmit}" onsuccess="{!c.handleAccSuccess}" onerror="{!c.handleAccError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Account</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showAccSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                       
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="acc_name" fieldName="Name"/>
+                        </div> 
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelAcc}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

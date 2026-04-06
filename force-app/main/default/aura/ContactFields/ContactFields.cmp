@@ -1,0 +1,154 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" controller="ContactFieldsController">
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="contactFields" type="List"/>
+    <aura:attribute name="isOpen" type="Boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <article class="slds-card">
+        <!--<div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                    </h2>
+                </div>
+                <div class="slds-no-flex">
+                    <lightning:button class="slds-button slds-button_brand editBttn" label="Edit" iconName="utility:adduser" iconPosition="left"  variant="brand" onclick="{!c.editContact}"/>
+                </div>
+            </header>
+        </div>-->
+        <!--<aura:iteration items="{!v.contactFields}" var="item">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="slds-form-element__control">
+                                <div class="slds-text-heading_medium">{!item.lastName}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Email</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.email}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Sex</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.sex}</div>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Last Location</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.lastLocation}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Phone</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.phone}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Age</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.age}</div>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Days since last transaction</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.lastTransDays}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Licence Plate</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.licensePlate}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Zip Code</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.zipCode}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>   
+        </aura:iteration>-->
+        <aura:iteration items="{!v.contactFields}" var="item">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Last Location</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.lastLocation}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Days since last transaction</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.lastTransDays}</div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <label class="slds-form-element__label" for="stacked-form-element-id-01">Licence Plate</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-text-body_regular">{!item.licensePlate}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>   
+        </aura:iteration>
+    </article>
+
+    <!-- Edit Contact -->
+    <aura:if isTrue="{!v.isOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="recordEditFormId" recordId="{!v.recordId}" objectApiName="Contact" onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}" onerror="{!c.handleError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Update Contact</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="last_name" fieldName="LastName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="email" fieldName="Email"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="sex" fieldName="Sex__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="phone" fieldName="Phone"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="age" fieldName="Age_10_yr__c"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="zipcode" fieldName="Zip_Code__c"/>
+                        </div>  
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancel}" />
+                        <lightning:button variant="brand" type="submit" label="Update Contact" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

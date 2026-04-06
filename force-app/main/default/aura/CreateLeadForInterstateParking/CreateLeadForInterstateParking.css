@@ -1,0 +1,10 @@
+.THIS.added_lead {
+    text-align: center;
+}
+
+.THIS.spinner{
+    position: relative;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+}

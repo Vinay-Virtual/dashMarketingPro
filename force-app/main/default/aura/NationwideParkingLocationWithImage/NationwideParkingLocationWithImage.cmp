@@ -1,0 +1,54 @@
+<!-- ImageListView.cmp -->
+<aura:component controller="ParkingLocationWithImagesController" implements="flexipage:availableForAllPageTypes" access="global">
+    <aura:attribute name="images" type="List" />
+    <aura:attribute name="dataFound" type="Boolean" default="true" />
+    <aura:attribute name="regionData" type="string[]"/>
+    <aura:attribute name="recordTypeId" type="string"/>
+    <aura:attribute name="objectApiName" type="String" default="Site_Information__c" />
+    <aura:attribute name="parkingName" type="String" default="Nationwide Parking" />
+    <aura:attribute name="devName" type="String" default="Nationwide_Parking" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <div class="filter_layout">
+        <lightning:layout>
+            <!-- First picklist -->
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:input aura:id="search_val" class="searchField" label="Search Location Name"/>
+            </lightning:layoutItem>
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:select name="select1" aura:id="region_val" label="City" class="customCls">
+                    <option value="all">All</option>    
+                    <aura:iteration items="{!v.regionData}" var="region">
+                        <option value="{!region}">{!region}</option>
+                    </aura:iteration> 
+                </lightning:select>
+            </lightning:layoutItem>
+            <lightning:button class="filterBtn" variant="brand" label="Filter" onclick="{!c.handleFilterClick}"/>
+            <lightning:button class="filterBtn" variant="brand" label="Reset" onclick="{!c.handleResetClick}"/>
+        </lightning:layout>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <aura:if isTrue="{!v.dataFound}">
+            <aura:iteration items="{!v.images}" var="image">
+                <div class="slds-col slds-size_1-of-4">
+                        <lightning:card title="{!image.Name}" class="slds-m-around_small cardTitle">
+                            <aura:set attribute="title">
+                                <div class="imageName">
+                                    <h2>{!image.Name}</h2>
+                                </div>
+                            </aura:set>
+                            <a href="{!'/lightning/r/Site_Information__c/'+ image.Id+'/view'}" class="button">View</a>
+                            <aura:if isTrue="{!image.Location_Photo__c}">
+                                <img src="{!image.Location_Photo__c}" alt="{!image.Name}" class="location_photo" />
+                                <aura:set attribute="else">
+                                    <img src="{!$Resource.NoImagePreview}" alt="No Image" class="no_preview" />
+                                </aura:set>
+                            </aura:if>
+                        </lightning:card>
+                </div>
+            </aura:iteration>
+            <aura:set attribute="else">
+                <div class="no_row">No record found!</div>
+            </aura:set>
+        </aura:if>
+    </div>
+</aura:component>

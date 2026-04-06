@@ -1,0 +1,12 @@
+.THIS .slds-col.slds-size_1-of-3 {
+    padding-left: 50px;
+    padding-bottom: 20px;
+}
+.THIS label.slds-form-element__label {
+    font-size: 15px;
+    font-weight: bold;
+}
+.THIS .editBttn {
+    background-color: #014486;
+    width: 80px;
+}

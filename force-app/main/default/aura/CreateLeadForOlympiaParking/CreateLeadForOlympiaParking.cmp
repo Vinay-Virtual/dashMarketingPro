@@ -1,0 +1,78 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" controller="CreateLeadForParkingController" access="global">
+    <aura:attribute name="isOpen" type="Boolean" default="false"/>
+    <aura:attribute name="recordTypeId" type="String" />
+    <aura:attribute name="tenantType" type="String" default="Parking"/>
+    <aura:attribute name="tenantName" type="String" default="Olympia Parking"/>
+    <aura:attribute name="recordType" type="String" default="New_Monthly_Olympia_Parking_Lead"/>
+    <aura:attribute name="locationData" type="string[]" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <div class="added_lead">
+        <lightning:button label="Add Lead" iconName="utility:adduser" iconPosition="left"  variant="brand" onclick="{!c.addLead}"/>
+    </div>
+    <aura:if isTrue="{!v.isOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="recordEditFormId" recordTypeId="{!v.recordTypeId}" objectApiName="Lead" onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}" onerror="{!c.handleError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Lead</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="FirstName" fieldName="FirstName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="LastName" fieldName="LastName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="Email" fieldName="Email"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="Phone" fieldName="Phone"/>
+                        </div>
+                        <div class="slds-form-element slds-form-element_horizontal">
+                            <!--<lightning:inputField aura:id="location" fieldName="Parking_Location__c"/>-->
+                            <label class="slds-form-element__label" for="venue">
+                                 Parking Location
+                            </label>
+                            <lightning:select name="select1" aura:id="location" label="" class="customCls">
+                                <option value="none">Select</option>
+                                <aura:iteration items="{!v.locationData}" var="location">
+                                    <option value="{!location.Id}">{!location.Name}</option>
+                                </aura:iteration> 
+                            </lightning:select> 
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="space" fieldName="of_Spaces__c"/>
+                        </div>  
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="LeadSource" fieldName="LeadSource"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="company" fieldName="Company"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="estimated_time" fieldName="Estimated_Start_Timeframe__c"/>
+                        </div>
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancel}" />
+                        <lightning:button variant="brand" type="submit" label="Create Lead" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

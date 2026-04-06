@@ -1,0 +1,224 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" controller="CreateBDOppForPowerParkingController" access="global">
+    <aura:attribute name="isOppOpen" type="Boolean" default="false"/>
+    <aura:attribute name="isContOpen" type="Boolean" default="false"/>
+    <aura:attribute name="isAccOpen" type="Boolean" default="false"/> 
+    <aura:attribute name="isLocOpen" type="Boolean" default="false"/>
+    <aura:attribute name="oppRecordTypeId" type="String" />
+    <aura:attribute name="conRecordTypeId" type="String" />
+    <aura:attribute name="locRecordTypeId" type="String" />
+    <aura:attribute name="accRecordTypeId" type="String" />
+    <aura:attribute name="tenantType" type="String" default="Parking"/>
+    <aura:attribute name="tenantName" type="String" default="Power Parking"/>
+    <aura:attribute name="showOppSpinner" type="Boolean" default="false" />
+    <aura:attribute name="showConSpinner" type="Boolean" default="false" />
+    <aura:attribute name="showLocSpinner" type="Boolean" default="false" />
+
+    <aura:attribute name="sel_opp_name" type="String" />
+    <aura:attribute name="sel_opp_date" type="Date" />
+    '<aura:attribute name="sel_opp_stage" type="String" />
+    <aura:attribute name="sel_opp_contact" type="String" />
+    <aura:attribute name="sel_opp_location" type="String" />
+    <aura:attribute name="sel_opp_cat" type="String" />
+
+    <aura:attribute name="sel_con_first_name" type="String" />
+    <aura:attribute name="sel_con_last_name" type="String" />
+    <aura:attribute name="sel_con_email" type="String" />
+    <aura:attribute name="sel_con_phone" type="String" />
+    <aura:attribute name="sel_con_account_id" type="String" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <div class="added_opp">
+        <lightning:button label="Add Opportunity" iconName="utility:adduser" iconPosition="left"  variant="brand" onclick="{!c.addOpp}"/>
+    </div>
+    <!-- Opportunity Modal -->
+    <aura:if isTrue="{!v.isOppOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="oppRecordEditFormId" objectApiName="Opportunity" onsubmit="{!c.handleOppSubmit}" onsuccess="{!c.handleOppSuccess}" onerror="{!c.handleOppError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Opportunity</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showOppSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                       
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="name" fieldName="Name" />
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="close_date" fieldName="CloseDate"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="stage" fieldName="StageName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="contact_id" fieldName="Contact__c" required="true"/>
+                             <div class="row action_icon">
+                                <lightning:button variant="brand" class="action_bttn" label="Create Contact"   onclick="{!c.addCon}"/>  
+                                <!-- <lightning:icon iconName="action:add_contact" alternativeText="Click to Create Contact" size="x-small" title="Create Contact" onclick="{!c.addCon}"/> -->
+                            </div>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="location" fieldName="Parking_Location__c" required="true"/>
+                            <div class="row action_icon">
+                                <lightning:button variant="brand" class="action_bttn" label="Create Parking Location"  onclick="{!c.addLoc}"/>  
+                            </div>
+                        </div>  
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="forecaste" fieldName="ForecastCategoryName" required="true"/>
+                        </div>
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelOpp}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    <!-- Contact Modal -->
+    <aura:if isTrue="{!v.isContOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="contRecordEditFormId" objectApiName="Contact" onsubmit="{!c.handleConSubmit}" onsuccess="{!c.handleConSuccess}" onerror="{!c.handleConError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Contact</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showConSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                       
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="first_name" fieldName="FirstName"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="last_name" fieldName="LastName"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="email" fieldName="Email"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="phone" fieldName="Phone"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="account_id" fieldName="AccountId" required="true"/>
+                            <div class="row action_icon">
+                                <lightning:button variant="brand" class="action_bttn" label="Create Account"   onclick="{!c.addAcc}"/>  
+                            </div>
+                        </div> 
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelCon}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+     <!-- Account Modal -->
+     <aura:if isTrue="{!v.isAccOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="accRecordEditFormId" objectApiName="Account" onsubmit="{!c.handleAccSubmit}" onsuccess="{!c.handleAccSuccess}" onerror="{!c.handleAccError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Account</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showAccSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                       
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="acc_name" fieldName="Name"/>
+                        </div> 
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelAcc}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    <!-- Parking Location Modal -->
+    <aura:if isTrue="{!v.isLocOpen}">
+        <div role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            class="slds-modal slds-fade-in-open" aura:id="modal">
+            <lightning:recordEditForm aura:id="locRecordEditFormId" recordTypeId="{!v.locRecordTypeId}" objectApiName="Site_Information__c" onsubmit="{!c.handleLocSubmit}" onsuccess="{!c.handleLocSuccess}" onerror="{!c.handleLocError}">
+                <div class="slds-modal__container">
+                    <!-- Header -->
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Create Parking Location</h2>
+                    </header>
+                    <!-- Body -->
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <aura:if isTrue="{!v.showLocSpinner}">
+                            <div class="spinner">
+                                <lightning:spinner alternativeText="Loading" size="medium" />
+                            </div>
+                        </aura:if>
+                       
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_name" fieldName="Name" required="true"/>
+                        </div> 
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_operator" fieldName="Operator__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_dealtype" fieldName="Deal_Type__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_address" fieldName="Address__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_region" fieldName="Region_Val__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_type2" fieldName="Type2__c"/>
+                        </div>
+                        <div class="slds-form-element">
+                            <lightning:inputField aura:id="loc_bays" fieldName="Total_Bays__c"/>
+                        </div>
+                    </div>
+                    <!-- Footer -->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"  label="Cancel" onclick="{!c.cancelLoc}" />
+                        <lightning:button variant="brand" type="submit" label="Submit" />
+                    </footer>
+                </div>
+            </lightning:recordEditForm>
+        </div>
+        <!-- Background overlay -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

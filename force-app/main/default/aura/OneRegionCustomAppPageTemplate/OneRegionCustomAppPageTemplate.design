@@ -1,0 +1,14 @@
+<design:component label="One Region Custom App Page Template">
+    <flexipage:template >
+        <!-- The default width for the "left" region is "MEDIUM". In tablets,
+        the width is "SMALL" -->
+        <flexipage:region name="right" label="Right Region" defaultWidth="Xlarge">
+            <flexipage:formfactor type="Large" width="Large" /> 
+            <flexipage:formfactor type="Medium" width="Small" />
+        </flexipage:region>
+    </flexipage:template>
+    <design:supportedFormFactors>
+        <design:supportedFormFactor type="Small"/>
+        <design:supportedFormFactor type="Large"/>
+    </design:supportedFormFactors>
+</design:component>

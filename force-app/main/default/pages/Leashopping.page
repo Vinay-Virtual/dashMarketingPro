@@ -1,0 +1,25 @@
+<apex:page standardController="Lead" showHeader="false">
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockSection columns="2">
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="of_Spaces__c" for="spacesField" />
+                    <apex:inputField value="{!Lead.of_Spaces__c}" id="spacesField" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Parking_Location__c" for="parkingField" />
+                    <apex:inputField value="{!Lead.Parking_Location__c}" id="parkingField" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Lead Source" for="leadSourceField" />
+                    <apex:inputField value="{!Lead.LeadSource}" id="leadSourceField" />
+                </apex:pageBlockSectionItem>
+                <apex:pageBlockSectionItem >
+                    <apex:outputLabel value="Status" for="statusField" />
+                    <apex:inputField value="{!Lead.Status}" id="statusField" />
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:commandButton value="Save" action="{!save}" />
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

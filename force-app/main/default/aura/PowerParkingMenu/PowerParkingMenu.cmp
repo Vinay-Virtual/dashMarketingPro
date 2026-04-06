@@ -1,0 +1,20 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:lightningQuickAction,force:appHostable,lightning:actionOverride" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.onLoad}" />
+    <aura:attribute name="menuItems" type="List"/> 
+    <aura:attribute name="selectedMenu" type="String"/>
+    <aura:attribute name="menuHref" type="String"/>
+    <div>
+        <lightning:verticalNavigation selectedItem="reports_recent">
+            <lightning:verticalNavigationSection label="">
+                <aura:iteration items="{!v.menuItems}" var="menu">
+                    <lightning:verticalNavigationItemIcon
+                        label="{!menu.label}"
+                        iconName="{!menu.iconName}"
+                        href="{!v.menuHref+menu.urlName}"
+                        class="{!v.selectedMenu == menu.urlName ? 'mList slds-nav-vertical__item slds-is-active' : 'mList'}"
+                    />
+                </aura:iteration>
+            </lightning:verticalNavigationSection>
+        </lightning:verticalNavigation>
+    </div>
+</aura:component>

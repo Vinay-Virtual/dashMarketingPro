@@ -1,0 +1,121 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" controller="LeadsListDashController" access="global">
+    <aura:registerEvent name="dataTransfer" type="c:ListSendEmailEvent"/>
+    <aura:attribute type="List" name="leadList"/>
+    <aura:attribute name="mycolumns" type="List"/>
+    <aura:attribute name="selectedAccts" type="List"/>
+    <aura:attribute name="enableInfiniteLoading" type="Boolean" default="true"/>
+    <aura:attribute name="offsetRows" type="Integer" default="0"/>
+    <aura:attribute name="totalLoadedRows" type="Integer" default="0"/>
+    <aura:attribute name="rowsToLoad" type="Integer" default="50"/>
+    <aura:attribute name="totalNumberOfRows" type="Integer" default="0"/>
+    <aura:attribute name="loadMoreStatus" type="String" default=""/>
+    <aura:attribute name="isLoadAllowed" type="Boolean" default="false"/>
+    <aura:attribute name="statusData" type="string[]"/>
+    <aura:attribute name="stateData" type="List"/>
+    <aura:attribute name="cityData" type="List"/>
+    <aura:attribute name="locationData" type="string[]"/>
+    <aura:attribute name="leadSourceData" type="string[]"/>
+    <aura:attribute name="createdDateData" type="string[]"/>
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+    <aura:attribute name="selectedRows" type="List"/>
+    <aura:attribute name="selectedContactIds" type="List" />
+    <aura:attribute name="createdDate" type="Date" default=""/>
+    <aura:attribute name="templatesFolder" type="String" default="DashEmailTemplates" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+    <div class="filter_layout">
+        <lightning:layout>
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:input aura:id="search_val" class="searchField" label="Search with Name, Email, Phone"/>
+            </lightning:layoutItem>
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="subs_state" label="Status" class="customCls">
+                    <option value="all">All</option>    
+                    <aura:iteration items="{!v.statusData}" var="subState">
+                        <option value="{!subState}">{!subState}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="lead_source" label="Lead Source" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.leadSourceData}" var="source">
+                        <option value="{!source.value}">{!source.name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="state_val" label="State" onchange="{!c.onChangeState}" class="customCls">
+                    <option value="all">All</option>    
+                    <aura:iteration items="{!v.stateData}" var="state">
+                        <option value="{!state.State__c}">{!state.State__c}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="region_val" label="City" onchange="{!c.onChangeCity}" class="customCls">
+                    <option value="all">All</option>    
+                    <aura:iteration items="{!v.cityData}" var="city">
+                        <option value="{!city.Region_Val__c}">{!city.Region_Val__c}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <lightning:layoutItem size="2" padding="around-small">
+                <lightning:select name="select1" aura:id="park_location" label="Parking Location" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.locationData}" var="location">
+                        <option value="{!location.Id}">{!location.Name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+
+            <!-- Forth picklist -->
+            <lightning:layoutItem size="1" padding="around-small">
+                <lightning:select name="select1" aura:id="created_date" label="Created Date" class="customCls">
+                    <option value="all">All</option>
+                    <aura:iteration items="{!v.createdDateData}" var="date">
+                        <option value="{!date.value}">{!date.name}</option>
+                    </aura:iteration> 
+                </lightning:select> 
+            </lightning:layoutItem>
+            <lightning:button class="filterBtn" variant="brand" label="Filter" onclick="{!c.handleFilterClick}"/> 
+            <lightning:button class="filterBtn" variant="brand" label="Reset" onclick="{!c.handleResetClick}"/> 
+            <c:ListSendEmail />
+        </lightning:layout>
+    </div>
+    <div class="tables">
+        <aura:if isTrue="{!v.loaded }">
+            <lightning:spinner alternativeText="Loading" size="medium"/>
+        </aura:if>
+        <aura:if isTrue="{!empty(v.leadList)}">
+            <table>
+                <aura:iteration items="{!v.mycolumns}" var="column">
+                    <td>{!column.label}</td>
+                </aura:iteration>
+            </table>
+            <div class="no_row">No rows to display</div>
+            <aura:set attribute="else">
+                <lightning:datatable 
+                    data="{!v.leadList}" 
+                    columns="{!v.mycolumns}" 
+                    keyField="id"
+                    onrowselection="{!c.getSelectedName}"/>
+            </aura:set>
+        </aura:if>
+    </div>
+    <aura:if isTrue="{!v.isLoadAllowed}">
+        <div class="loadDiv">
+            <a href="javascript:void(0);" onclick="{!c.loadMoreData}"> Load more Data</a>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!v.loadMoreStatus == 'Loading'}">
+        <div class="loadDiv">
+            <span>{!v.loadMoreStatus}</span>
+        </div>
+    </aura:if>  
+</aura:component>

@@ -1,0 +1,11 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" controller="CheckContactExistController">
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="contactExist" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.init1}" />
+    <aura:if isTrue="{!v.contactExist}">
+        <div class="existingbadge" style="float: right;">
+            <!-- <lightning:badge class=".slds-badge .slds-theme_success" label="Existing Customer" iconName="utility:warning"/> -->
+            <lightning:button class="warningBttn" label="Existing Customer" iconName="utility:warning" iconPosition="left"  variant="success"/>
+        </div>
+    </aura:if>
+</aura:component>

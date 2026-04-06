@@ -1,0 +1,33 @@
+<design:component label="Seven Region Custom App Page Template">
+    <flexipage:template >
+        <!-- The default width for the "left" region is "MEDIUM". In tablets,
+        the width is "SMALL" -->
+            <flexipage:region name="first" label="First Region" defaultWidth="SMALL">
+                <!--<flexipage:formfactor type="MEDIUM" width="SMALL" />-->
+            </flexipage:region>
+            <flexipage:region name="second" label="Second Region" defaultWidth="SMALL">
+                <flexipage:formfactor type="Large" width="Large" /> 
+                <flexipage:formfactor type="Medium" width="Small" />
+            </flexipage:region>
+            <flexipage:region name="third" label="Third Region" defaultWidth="SMALL">
+                <flexipage:formfactor type="Large" width="SMALL" /> 
+                <flexipage:formfactor type="Medium" width="Small" />
+            </flexipage:region>
+            <flexipage:region name="four" label="Four Region" defaultWidth="MEDIUM">
+                <flexipage:formfactor type="MEDIUM" width="SMALL" />
+            </flexipage:region>
+            <flexipage:region name="five" label="Five Region" defaultWidth="MEDIUM">
+                <flexipage:formfactor type="MEDIUM" width="SMALL" />
+            </flexipage:region>
+            <flexipage:region name="six" label="Six Region" defaultWidth="MEDIUM">
+                <flexipage:formfactor type="MEDIUM" width="SMALL" />
+            </flexipage:region>
+            <flexipage:region name="seven" label="Seven Region" defaultWidth="MEDIUM">
+                <flexipage:formfactor type="MEDIUM" width="SMALL" />
+            </flexipage:region>
+       </flexipage:template>
+       <design:supportedFormFactors>
+        <design:supportedFormFactor type="Small"/>
+        <design:supportedFormFactor type="Large"/>
+    </design:supportedFormFactors>
+</design:component>

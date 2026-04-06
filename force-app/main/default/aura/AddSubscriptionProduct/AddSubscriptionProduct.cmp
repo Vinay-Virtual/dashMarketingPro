@@ -1,0 +1,92 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" controller="AddSubscriptionProductController" access="global">
+    <aura:attribute name="susbcriptionId" type="String" />
+    <aura:attribute name="pageType" type="String" />
+    <aura:attribute name="priceBookList" type="List" />
+    <aura:attribute name="monthlyList" type="List" />
+    <aura:attribute name="promoList" type="List" />
+    <aura:attribute name="monSubsList" type="List" />
+    <aura:attribute name="showSubsList" type="Boolean" default="false"/>
+    <aura:attribute name="showPriceBookList" type="Boolean" default="false"/>
+    <aura:attribute name="showProductList" type="Boolean" default="false"/>
+    <aura:attribute name="showPromoList" type="Boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <lightning:recordEditForm aura:id="recordEditFormId" objectApiName="Monthly_Subscription_Component__c"
+    onsubmit="{!c.handleSubmit}" onsuccess="{!c.handleSuccess}">
+    <div class="slds-grid">
+        <div class="slds-col size_large">
+            <aura:if isTrue="{!v.showSubsList}">
+                <lightning:select label="Monthly Subscription" aura:id="monthly_list" onchange="{!c.onChangeMonSubs}">
+                    <option text="Select Monthly Subscription" value="select" /> 
+                    <aura:iteration items="{!v.monSubsList}" var="item">
+                        <option text="{!item.Name}" value="{!item.Id}"/>
+                    </aura:iteration>
+                </lightning:select>
+            </aura:if>
+        </div>
+    </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <aura:if isTrue="{!v.showPriceBookList}">
+                    <lightning:select name="Parking_Price_Book__c" label="Price Book" aura:id="price_book" onchange="{!c.onChangePriceBook}">
+                    <option text="Select PriceBook" value="select" /> 
+                        <aura:iteration items="{!v.priceBookList}" var="item" >
+                            <option text="{!item.Name}" value="{!item.Id}" />
+                        </aura:iteration>
+                    </lightning:select>
+                </aura:if>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <aura:if isTrue="{!v.showProductList}">
+                    <lightning:select name="Monthly_Rate__c" label="Product" aura:id="monthly_rate" onchange="{!c.onChangeProduct}">
+                        <option text="Select Product" value="select" /> 
+                        <aura:iteration items="{!v.monthlyList}" var="item">
+                            <option text="{!item.label}" value="{!item.value}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </aura:if>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="name" fieldName="Name__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="quantity" fieldName="Quantity__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="rate" fieldName="Price_Per_Product__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="start_date" fieldName="Start_Date__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <lightning:inputField aura:id="end_date" fieldName="End_Date__c"/>
+            </div>
+        </div>
+        <div class="slds-grid">
+            <div class="slds-col size_large">
+                <aura:if isTrue="{!v.showPromoList}">
+                    <lightning:select name="Promo_Code__c" label="Promo Code" aura:id="promo_code">
+                        <option text="Select Promocode" value="select" /> 
+                        <aura:iteration items="{!v.promoList}" var="item">
+                            <option text="{!item.label}" value="{!item.value}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </aura:if>
+            </div> 
+        </div>      
+        <lightning:button variant="brand" type="submit" label="Add Product" />    
+
+    </lightning:recordEditForm>
+</aura:component>

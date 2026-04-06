@@ -1,0 +1,51 @@
+<aura:component implements="lightning:appHomeTemplate" access="global" description="Main column
+ and right sidebar. On a phone, the regions are of equal width">
+    <ltng:require styles="{!$Resource.NoHeader}"/>
+    <aura:attribute name="first" type="Aura.Component[]" />
+    <aura:attribute name="second" type="Aura.Component[]" />
+    <aura:attribute name="third" type="Aura.Component[]" />
+    <aura:attribute name="four" type="Aura.Component[]" />
+    <aura:attribute name="five" type="Aura.Component[]" />
+    <aura:attribute name="six" type="Aura.Component[]" />
+    <aura:attribute name="seven" type="Aura.Component[]" />
+
+    <div class="template-container">
+        <div class="row first-row">
+            <div class="col col-1">
+                <div class="row inner-row1">
+                    <div class="row1-col1">
+                        {!v.first}
+                    </div>
+                    <div class="col">
+                        {!v.second}
+                    </div>
+                </div>  
+                <div class="row inner-row2">
+                    <div class="col">
+                        {!v.four}
+                    </div>
+                </div>  
+                <div class="row inner-row3">
+                    <div class="col">
+                        {!v.five}
+                    </div>
+                    <div class="col">
+                        {!v.six}
+                    </div>
+                    <div class="col">
+                        {!v.seven}
+                    </div>
+                </div>
+            </div>
+            <div class="col col-3">
+                {!v.third}
+            </div>
+        </div>
+        <!-- <div class="row second-row">
+            {!v.four}
+        </div> -->
+        <!-- <div class="row third-row full-height"> -->
+            <!-- {!v.four} -->
+        <!-- </div> -->
+    </div>
+</aura:component>

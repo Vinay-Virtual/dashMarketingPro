@@ -1,0 +1,84 @@
+global class UpdateContactInterstateCheckBoxBatch implements Database.Batchable<sObject>, Database.Stateful {
+    global String defaultContactId;
+
+	// global UpdateContactInterstateCheckBoxBatch() {
+	// 	defaultContactId = '';
+	// }
+    global Database.QueryLocator start(Database.BatchableContext BC){
+        //Date todayDate = Date.newInstance(2023, 12, 28);
+        Date todayDate = System.today();
+        system.debug(todayDate);
+        String query = 'SELECT Id, Name, Interstate_Parking__c, (SELECT Id FROM Mobile_Transactions1__r WHERE Tenant_Name__c = \'Interstate Parking\' LIMIT 1) FROM Contact WHERE Interstate_Parking__c = false AND Id IN (SELECT Contact__c FROM Mobile_Transaction2__c WHERE Tenant_Name__c = \'Interstate Parking\' ) AND DAY_ONLY(CreatedDate) =: todayDate';
+        return Database.getQueryLocator(query);
+    }
+
+    global void execute(Database.BatchableContext BC, List<Contact> conList){
+        if(conList.size()>0){
+            List<Contact> updateContactList = new List<Contact>();
+            for(Contact con :conList){
+                Contact updateContact = new Contact();
+                List<Mobile_Transaction2__c> mobTransaction = con.Mobile_Transactions1__r;
+                if(mobTransaction.size()>0){
+                    updateContact.Id = con.Id;
+                    updateContact.Interstate_Parking__c = true;
+                    updateContactList.add(updateContact);
+                }
+            }
+            Set<Id> updatedContactIds = new Set<Id>();
+            Database.upsertResult[] srList = Database.upsert(updateContactList, false);
+            for(Database.upsertResult sr : srList){
+                if (sr.isSuccess()) {
+                    system.debug('sr==>'+sr);
+                    updatedContactIds.add(sr.getId());
+                }
+                else {
+                    for(Database.Error err : sr.getErrors()) {
+                        System.debug('The following error has occurred.');                    
+                        System.debug(err.getStatusCode() + ': ' + err.getMessage());
+                        System.debug('Update Contact Interstate Parking fields: ' + err.getFields());
+                    }
+                }     
+            } 
+            //Update Account's Olympia Parking Checkbox
+            if(updatedContactIds.size()>0){
+                List<Contact> conList1 = [SELECT Id, AccountId, Interstate_Parking__c FROM Contact WHERE Id IN: updatedContactIds AND AccountId IN (SELECT Id FROM Account WHERE Interstate_Parking__c = false)];
+                if(conList1.size()>0){
+                    List<String> accIds = new List<String>();
+                    List<Account> accToUpdate = new List<Account>();
+                    for(Contact con:conList1){
+                        if(!accIds.contains(con.AccountId))
+                        {
+                            Account accData = new Account();
+                            accData.Id = con.AccountId;
+                            accData.Interstate_Parking__c = true;
+                            accToUpdate.add(accData);
+                            accIds.add(con.AccountId);
+                        }
+                    }
+                    Database.upsertResult[] updateAcc = Database.upsert(accToUpdate, false);
+                    for(Database.upsertResult sr : updateAcc){
+                        if (sr.isSuccess()) {
+                            system.debug('sr==>'+sr);
+                        }
+                        else {
+                            for(Database.Error err : sr.getErrors()) {
+                                System.debug('The following error has occurred.');                    
+                                System.debug(err.getStatusCode() + ': ' + err.getMessage());
+                                System.debug('Account fields that affected this error: ' + err.getFields());
+                            }
+                        }     
+                    }
+                }  
+            }
+        }
+    }
+    global void finish(Database.BatchableContext BC){
+        system.debug('Interstate done');       
+        UpdateContactGaragesCheckBoxBatch be = new UpdateContactGaragesCheckBoxBatch();
+		database.executeBatch(be);
+    }
+}
+/* RUN
+    UpdateContactInterstateCheckBoxBatch be = new UpdateContactInterstateCheckBoxBatch();
+    database.executeBatch(be);
+*/
